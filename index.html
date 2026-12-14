@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&family=Days+One&family=Exo:ital,wght@0,100..900;1,100..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&family=Days+One&family=Exo:ital,wght@0,100..900;1,100..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body>
@@ -42,18 +42,6 @@
                     </div>
 
                     <div class="dialog-body">
-                        <div class="d-flex flex-column gap-4 align-items-center justify-content-center">
-                            <span id="contactAvatarPreview" class="avatar bg-primary" style="--bs-avatar-size: 6rem;">
-                                <i class="fa-solid fg-white fa-user"></i>
-                            </span>
-
-                            <button type="button" id="changePhotoBtn" class="fg-3 fs-sm bg-secondary bg-10 btn-solid">
-                                <i class="fa-solid fg-3 me-1 fa-camera"></i>
-                                Change Photo
-                            </button>
-                            <input type="file" id="photoInput" accept="image/*" hidden>
-                        </div>
-
                         <form id="contactForm" class="pop-form">
                             <div>
                                 <label for="fullNameInput" class="form-label fs-sm fg-black">Full Name <span class="fg-danger">*</span></label>
@@ -99,14 +87,14 @@
 
                             <div class="d-flex gap-3 mt-3">
                                 <div class="form-field">
-                                    <input type="checkbox" id="favoriteCheckbox" class="check" checked>
+                                    <input type="checkbox" id="favoriteCheckbox" class="check">
                                     <label class="fg-black fs-sm" for="favoriteCheckbox">
                                         <i class="fa-solid me-2 fa-star" style="color:rgb(237, 233, 0);"></i> Favorite
                                     </label>
                                 </div>
 
                                 <div class="form-field">
-                                    <input type="checkbox" id="emergencyCheckbox" class="check" checked>
+                                    <input type="checkbox" id="emergencyCheckbox" class="check">
                                     <label class="fg-black fs-sm" for="emergencyCheckbox">
                                         <i class="fa-solid fa-heart-pulse me-2" style="color: rgb(195, 0, 0);"></i> Emergency
                                     </label>
@@ -187,7 +175,7 @@
                 <div class="col-12 lg:col-8">
                     <div class="d-flex flex-column">
                         <h3 class="mb-0 mt-0 fs-xl fw-bold fg-black">All Contacts</h3>
-                        <p id="contactsSubtitle" class="fg-3 fs-sm">Manage and organize your 0 contacts</p>
+                        <p id="contactsSubtitle" class="fg-3 fs-sm">Manage and organize your contacts</p>
 
                         <div class="form-field">
                             <label class="rounded-5 form-control form-search-main bg-white form-adorn">
@@ -199,17 +187,12 @@
                         </div>
                     </div>
 
-                    <div id="contactsContainer" class="contact-card row g-4 mt-4">
-                        <div class="col-12 lg:col-6">
-                            <div class="card contact-c card-translucent bg-white border-0 shadow-sm" style="border:1px solid #e0e0e0c5;">
-                               
-                            </div>
-                        </div>
-                    </div>
+                    <div id="contactsContainer" class="contact-card row g-4 mt-4"></div>
                 </div>
 
                 <div class="col-12 lg:col-4">
                     <div class="d-flex flex-column gap-5 mt-4 lg:mt-0">
+
                         <div class="card card-custom bg-white">
                             <div class="card-header card-1 border-0 shadow-sm">
                                 <div class="py-3 d-flex gap-2 align-items-center">
@@ -223,8 +206,7 @@
                                 </div>
                             </div>
 
-                            <div id="favoritesList" class="row mt-0 mb-0card-body bg-white p-4" style="height: auto;">
-                            </div>
+                            <div id="favoritesList" class="card-body bg-white p-4" style="height: auto;"></div>
                         </div>
 
                         <div class="card card-custom bg-white">
@@ -240,12 +222,9 @@
                                 </div>
                             </div>
 
-                            <div id="emergencyList" class="row mt-0 mb-0 card-body bg-white p-4" style="height: auto;">
-                                <div class="col-12 w-100">
-                                   
-                                </div>
-                            </div>
+                            <div id="emergencyList" class="row mt-0 mb-0 card-body bg-white p-4" style="height: auto;"></div>
                         </div>
+
                     </div>
                 </div>
             </div>
