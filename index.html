@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&family=Days+One&family=Exo:ital,wght@0,100..900;1,100..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<nav class="navbar bg-white border-2 fg-2">
+    <div class="container">
+        <div class="py-3 w-100 d-flex align-items-center justify-content-between">
+            <div class="nav-brand d-flex align-items-center gap-3">
+                <span class="py-3 px-4 bg-accent rounded-6">
+                    <i class="fa-solid fg-white fs-md fa-address-book"></i>
+                </span>
+                <div class="d-flex flex-column lh-1">
+                    <a class="navbar-brand mb-0 fs-lg fw-bold">
+                        <span class="fg-black">Contact</span><span style="color: blueviolet;">Hub</span>
+                    </a>
+                    <p class="mb-0 mt-0 fs-xs fg-secondary fw-medium">Smart Contact Manager</p>
+                </div>
+            </div>
+
+            <div class="d-flex flex-row align-items-center gap-7 ms-auto">
+                <button type="button" id="addContactBtnDesktop" class="d-none lg:d-block hover-lift theme-accent border-0 py-3 px-5 fg-white fw-bold fs-sm btn-outline bg-accent bg-gradient-to-r from-accent to-gradient-to-r from-theme-success to-theme-success px-4" data-bs-toggle="dialog" data-bs-target="#scrollableBodyDialog">
+                    +Add Contact
+                </button>
+
+                <dialog class="bg-white dialog dialog-scrollable" id="scrollableBodyDialog" aria-labelledby="scrollableBodyDialogLabel">
+                    <div class="dialog-header">
+                        <h1 class="dialog-title fs-lg fg-black fw-bold" id="scrollableBodyDialogLabel" tabindex="-1" autofocus>Add New Contact</h1>
+                        <button type="button" id="closeDialogBtn" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+                    </div>
+
+                    <div class="dialog-body">
+                        <div class="d-flex flex-column gap-4 align-items-center justify-content-center">
+                            <span id="contactAvatarPreview" class="avatar bg-primary" style="--bs-avatar-size: 6rem;">
+                                <i class="fa-solid fg-white fa-user"></i>
+                            </span>
+
+                            <button type="button" id="changePhotoBtn" class="fg-3 fs-sm bg-secondary bg-10 btn-solid">
+                                <i class="fa-solid fg-3 me-1 fa-camera"></i>
+                                Change Photo
+                            </button>
+                            <input type="file" id="photoInput" accept="image/*" hidden>
+                        </div>
+
+                        <form id="contactForm" class="pop-form">
+                            <div>
+                                <label for="fullNameInput" class="form-label fs-sm fg-black">Full Name <span class="fg-danger">*</span></label>
+                                <input class="pop-input form-control form-control-lg" type="text" id="fullNameInput" placeholder="Enter full name">
+                                <div id="nameError" class="invalid-feedback"></div>
+                            </div>
+
+                            <div>
+                                <label for="phoneInput" class="form-label fs-sm fg-black">Phone Number <span class="fg-danger">*</span></label>
+                                <input class="pop-input form-control form-control-lg" type="text" id="phoneInput" placeholder="e.g., 01012345678">
+                                <div id="phoneError" class="invalid-feedback"></div>
+                            </div>
+
+                            <div>
+                                <label for="emailInput" class="form-label fs-sm fg-black">Email Address</label>
+                                <input class="pop-input form-control form-control-lg" type="text" id="emailInput" placeholder="name@example.com">
+                                <div id="emailError" class="invalid-feedback"></div>
+                            </div>
+
+                            <div>
+                                <label for="addressInput" class="form-label fs-sm fg-black">Address</label>
+                                <input class="pop-input form-control form-control-lg" type="text" id="addressInput" placeholder="Enter address">
+                                <div id="addressError" class="invalid-feedback"></div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="groupSelect" class="form-label fs-sm fg-black">Group</label>
+                                <select class="form-control form-control-lg" id="groupSelect">
+                                    <option value="">Select a group</option>
+                                    <option value="family">Family</option>
+                                    <option value="friends">Friends</option>
+                                    <option value="work">Work</option>
+                                    <option value="school">School</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div id="groupError" class="invalid-feedback"></div>
+                            </div>
+
+                            <div>
+                                <label for="notesTextarea" class="form-label fs-sm fg-black">Notes</label>
+                                <textarea class="form-control form-control-lg" id="notesTextarea" placeholder="Add notes about this contact" aria-label="Large textarea example"></textarea>
+                            </div>
+
+                            <div class="d-flex gap-3 mt-3">
+                                <div class="form-field">
+                                    <input type="checkbox" id="favoriteCheckbox" class="check" checked>
+                                    <label class="fg-black fs-sm" for="favoriteCheckbox">
+                                        <i class="fa-solid me-2 fa-star" style="color:rgb(237, 233, 0);"></i> Favorite
+                                    </label>
+                                </div>
+
+                                <div class="form-field">
+                                    <input type="checkbox" id="emergencyCheckbox" class="check" checked>
+                                    <label class="fg-black fs-sm" for="emergencyCheckbox">
+                                        <i class="fa-solid fa-heart-pulse me-2" style="color: rgb(195, 0, 0);"></i> Emergency
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="dialog-footer d-flex flex-row w-100 gap-2">
+                        <button type="button" id="cancelContactBtn" style="background-color:#f3f4f6;" class="fs-black fs-md btn-solid flex-fill" data-bs-dismiss="dialog">
+                            Cancel
+                        </button>
+
+                        <button type="button" onclick="addContact()" id="saveContactBtn" class="btn-solid fs-md theme-accent flex-fill">
+                            <i class="fa-solid fa-check" style="color: rgb(255, 253, 253);"></i> Save Contact
+                        </button>
+                    </div>
+                </dialog>
+
+                <button type="button" id="addContactBtnMobile" class="lg:d-none hover-lift theme-accent border-0 py-3 px-5 fg-white fw-bold fs-sm btn-outline bg-accent bg-gradient-to-r from-accent to-gradient-to-r from-theme-success to-theme-success px-4" data-bs-toggle="dialog" data-bs-target="#scrollableBodyDialog">
+                    +Add
+                </button>
+
+                <i class="nav-icn p-4 rounded-6 fa-solid fg-3 fa-bell"></i>
+                <i class="nav-icn p-4 rounded-6 fa-solid fg-3 fa-gear"></i>
+                <img class="rounded-6" src="https://github.com/mdo.png" style="width: 35px; height: 35px;" alt="mdo">
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <section class="container pt-7">
+        <div class="w-90">
+            <div class="row g-4">
+                <div class="col-6 lg:col-4">
+                    <div class="p-2 bg-white shadow-sm rounded-6 py-6 px-5 d-flex gap-2 align-items-center">
+                        <span class="py-3 px-4 bg-primary shadow-sm rounded-6">
+                            <i class="fa-solid fg-white fa-users"></i>
+                        </span>
+                        <div class="d-flex flex-column lh-1 gap-1">
+                            <h5 class="mb-0 mt-0 fs-xs fw-medium fg-3 text-uppercase">Total</h5>
+                            <p id="totalCount" class="stats-no mb-0 mt-0 fg-black fw-bold" style="font-size: 24px;">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 lg:col-4">
+                    <div class="p-2 bg-white shadow-sm rounded-6 py-6 px-5 d-flex gap-2 align-items-center">
+                        <span class="shadow-sm py-3 px-4 rounded-6" style="background-color: #ff9700;">
+                            <i class="fg-white fa-solid fa-star"></i>
+                        </span>
+                        <div id="favourite-count" class="d-flex flex-column lh-1 gap-1">
+                            <h5 class="mb-0 mt-0 fs-xs fw-medium fg-3 text-uppercase">Favorites</h5>
+                            <p id="favoritesCount" class="stats-no mb-0 mt-0 fg-black fw-bold" style="font-size: 24px;">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 lg:col-4">
+                    <div class="p-2 bg-white shadow-sm rounded-6 py-6 px-5 d-flex gap-2 align-items-center">
+                        <span class="py-3 px-4 shadow-sm bg-danger rounded-6">
+                            <i class="fa-solid fg-white fa-heart-pulse"></i>
+                        </span>
+                        <div id="emergency-c" class="d-flex flex-column lh-1 gap-1">
+                            <h5 class="mb-0 mt-0 fs-xs fw-medium fg-3 text-uppercase">Emergency</h5>
+                            <p id="emergencyCount" class="stats-no mb-0 mt-0 fg-black fw-bold" style="font-size: 24px;">0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container pt-7">
+        <div class="w-90">
+            <div class="row">
+                <div class="col-12 lg:col-8">
+                    <div class="d-flex flex-column">
+                        <h3 class="mb-0 mt-0 fs-xl fw-bold fg-black">All Contacts</h3>
+                        <p id="contactsSubtitle" class="fg-3 fs-sm">Manage and organize your 0 contacts</p>
+
+                        <div class="form-field">
+                            <label class="rounded-5 form-control form-search-main bg-white form-adorn">
+                                <div class="form-adorn-icon" aria-hidden="true">
+                                    <i class="fg-4 fa-solid fa-magnifying-glass"></i>
+                                </div>
+                                <input type="search" class="form-search form-ghost fg-2 py-3 rounded-6" id="searchInput" placeholder="Search...">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="contactsContainer" class="contact-card row g-4 mt-4">
+                        <div class="col-12 lg:col-6">
+                            <div class="card contact-c card-translucent bg-white border-0 shadow-sm" style="border:1px solid #e0e0e0c5;">
+                                <div class="card-body">
+                                    <div class="contact-header d-flex flex-row align-items-center gap-3">
+                                        <span class="rounded-5 position-relative px-7 rounded-6 py-5 bg-success bg-gradient">
+                                            <span id="favBadge" class="d-none position-absolute mt-3 ms-11 start-0 top-0 translate-middle-y badge rounded-circle py-2 px-2 border border-white theme-warning">
+                                                <i class="fa-solid fa-star" style="font-size: 8px; color: rgb(255, 255, 255);"></i>
+                                            </span>
+                                            <span class="position-absolute mt-0 ms-11 start-0 top-100 translate-middle-y badge rounded-circle py-2 px-2 border border-white theme-danger">
+                                                <i class="fa-solid fa-heart-pulse" style="font-size: 8px; color: rgb(255, 255, 255);"></i>
+                                            </span>
+                                            <p class="mb-0 fg-white fw-bold fs-md">h</p>
+                                        </span>
+
+                                        <div class="d-flex flex-column gap-1">
+                                            <h5 class="card-title mb-0 mt-0 fs-sm fw-semibold fg-black">John Doe</h5>
+                                            <p class="card-text mb-0 mt-0 fs-sm fg-4">
+                                                <span class="bg-primary bg-10 rounded-4 py-1 px-2">
+                                                    <i class="fa-solid fs-xs fg-primary fa-phone"></i>
+                                                </span>
+                                                +1 234 567 890
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <p class="card-text mb-0 mt-0 fs-sm fg-4">
+                                        <span class="me-3 bg-accent bg-10 rounded-4 py-1 px-2">
+                                            <i style="color: blueviolet;" class="fa-solid fs-xs fa-envelope"></i>
+                                        </span>
+                                        j@gmail.com
+                                    </p>
+
+                                    <p class="card-text mb-0 mt-0 fs-sm fg-4">
+                                        <span class="me-3 bg-success bg-10 rounded-4 py-1 px-3">
+                                            <i class="fa-solid fg-success fs-xs fa-location-dot"></i>
+                                        </span>
+                                        123 Main St, City, State 12345
+                                    </p>
+
+                                    <div class="d-flex flex-row gap-2 mt-3">
+                                        <span class="d-inline-block align-self-start rounded-4 px-2 py-1 bg-primary bg-20 fg-primary fs-xs text-white">Family</span>
+                                        <span class="d-inline-block align-self-start rounded-4 px-2 py-1 bg-danger bg-20 fs-xs fg-primary fg-danger">
+                                            <i class="fa-solid fa-heart-pulse me-2" style="color: rgb(254, 19, 19);"></i>Emergency
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="card-footer py-4 fg-2" style="background-color: rgba(246, 245, 245, 0.793); border-top: 1px solid #e0e0e0c5;">
+                                    <div class="d-flex flex-row gap-1 justify-content-between align-items-center">
+                                        <div>
+                                            <button type="button" class="btn bg-success bg-10 rounded-6 border-0 py-2 px-4">
+                                                <i class="fa-solid fg-success fs-xs fa-phone"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-accent bg-accent bg-10 rounded-6 border-0 py-2 px-4">
+                                                <i style="color: blueviolet;" class="fa-solid fs-xs fa-envelope"></i>
+                                            </button>
+                                        </div>
+
+                                        <div>
+                                            <button onclick="isFavorite()" class="bg-transparent border-0 contact-icn rounded-3 px-3 py-3">
+                                                <i class="star-icn fa-regular fg-3 fs-sm fa-star"></i>
+                                            </button>
+                                            <button onclick="isEmergency()" class="border-0 bg-transparent contact-icn rounded-3 px-3 py-3">
+                                                <i class="heart-icn fa-regular fg-3 fs-sm fa-heart"></i>
+                                            </button>
+                                            <button type="button" class="border-0 contact-icn rounded-3 bg-transparent px-3 py-2" data-bs-toggle="dialog" data-bs-target="#scrollableBodyDialog">
+                                                <i class="pen-icn fa-solid fg-4 fs-sm fa-pen"></i>
+                                            </button>
+                                            <span class="contact-icn rounded-3 px-3 py-3">
+                                                <i class="trash-icn fa-solid fg-4 fs-sm fa-trash"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 lg:col-4">
+                    <div class="d-flex flex-column gap-5 mt-4 lg:mt-0">
+                        <div class="card card-custom bg-white">
+                            <div class="card-header card-1 border-0 shadow-sm">
+                                <div class="py-3 d-flex gap-2 align-items-center">
+                                    <span class="shadow-sm py-3 px-4 rounded-6" style="background-color: #ff9700;">
+                                        <i class="fg-white fa-solid fa-star"></i>
+                                    </span>
+                                    <div class="d-flex flex-column lh-1 gap-1">
+                                        <h5 class="mb-0 mt-0 fs-md fw-semibold fg-black text-capitalize">Favorites</h5>
+                                        <p class="mb-0 mt-0 fs-xs fg-3">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="favoritesList" class="card-body bg-white p-4" style="height: auto;">
+                                <div class="row mt-0 mb-0">
+                                    <div class="col-12 w-100">
+                                        <span class="rounded-6 d-block py-4 px-3 fw-medium fs-sm fg-4" style="background-color: rgba(200, 200, 200, 0.066);">
+                                            <div class="d-flex flex-row justify-content-between align-items-center">
+                                                <div class="d-flex flex-row gap-2 align-items-center">
+                                                    <span class="rounded-5 me-1 px-5 rounded-6 py-3 bg-success bg-gradient">
+                                                        <p class="mb-0 fg-white fw-bold fs-md">h</p>
+                                                    </span>
+                                                    <div class="d-flex flex-column gap-1 lh-1">
+                                                        <h5 class="mb-0 mt-0 fs-sm fw-medium fg-black">John Doe</h5>
+                                                        <p class="card-text mb-0 mt-0 fs-sm fg-4 mb-0">+1 234 567 890</p>
+                                                    </div>
+                                                </div>
+                                                <button class="border-0 bg-success bg-10 rounded-4 py-2 px-4">
+                                                    <i class="fa-solid fs-xs fg-success fa-phone"></i>
+                                                </button>
+                                            </div>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-custom bg-white">
+                            <div class="card-header card-2 border-0 shadow-sm">
+                                <div class="py-3 d-flex gap-2 align-items-center">
+                                    <span class="shadow-sm py-3 px-4 rounded-6 bg-danger">
+                                        <i class="fa-solid fg-white fa-heart-pulse"></i>
+                                    </span>
+                                    <div class="d-flex flex-column lh-1 gap-1">
+                                        <h5 class="mb-0 mt-0 fs-md fw-semibold fg-black text-capitalize">Emergency</h5>
+                                        <p class="mb-0 mt-0 fs-xs fg-3">Important contacts for urgent calls</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="emergencyList" class="row mt-0 mb-0 card-body bg-white p-4" style="height: auto;">
+                                <div class="col-12 w-100">
+                                    <span class="rounded-6 d-block py-4 px-3 fw-medium fs-sm fg-4" style="background-color: rgba(200, 200, 200, 0.066);">
+                                        <div class="d-flex flex-row justify-content-between align-items-center">
+                                            <div class="d-flex flex-row gap-2 align-items-center">
+                                                <span class="rounded-5 me-1 px-5 rounded-6 py-3 bg-success bg-gradient">
+                                                    <p class="mb-0 fg-white fw-bold fs-md">h</p>
+                                                </span>
+                                                <div class="d-flex flex-column gap-1 lh-1">
+                                                    <h5 class="mb-0 mt-0 fs-sm fw-medium fg-black">John Doe</h5>
+                                                    <p class="card-text mb-0 mt-0 fs-sm fg-4 mb-0">+1 234 567 890</p>
+                                                </div>
+                                            </div>
+                                            <button class="border-0 bg-danger bg-10 rounded-4 py-2 px-4">
+                                                <i class="fa-solid fs-xs fg-danger fa-phone"></i>
+                                            </button>
+                                        </div>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script type="module" src="js/bootstrap.bundle.min.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
